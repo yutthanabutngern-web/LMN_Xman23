@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Winder 4M1E หน้างาน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+html{color-scheme:light}body{margin:0}
+
+/* Layout: sticky title band, one scrolling column of cards, fixed bottom tab bar sized for gloved thumbs. */
+:root{
+  --bg:#F1F3F0; --surface:#FFFFFF; --ink:#15201B; --muted:#58645E; --line:#D3D9D4;
+  --accent:#0A5EA8; --accent-ink:#FFFFFF; --band:#12263A; --band-ink:#FFFFFF;
+  --ok:#1D7A3C; --ok-bg:#DDF0E3; --bad:#B8350B; --bad-bg:#FADFD3; --idle-bg:#E8ECE9;
+  --c-machine:#0A5EA8; --c-material:#2F7D32; --c-method:#9A6A00; --c-man:#B8350B; --c-env:#5D6670;
+  --font:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1613; --surface:#18221E; --ink:#E7EEE9; --muted:#9AA8A0; --line:#2C3A34;
+    --accent:#5AA9F0; --accent-ink:#06121E; --band:#0A1620; --band-ink:#E7EEE9;
+    --ok:#6FD08A; --ok-bg:#1B3526; --bad:#FF9A73; --bad-bg:#3C2018; --idle-bg:#222E29;
+    --c-machine:#5AA9F0; --c-material:#7CCB7F; --c-method:#E3B341; --c-man:#FF9A73; --c-env:#A5AEB8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --surface:#18221E; --ink:#E7EEE9; --muted:#9AA8A0; --line:#2C3A34;
+  --accent:#5AA9F0; --accent-ink:#06121E; --band:#0A1620; --band-ink:#E7EEE9;
+  --ok:#6FD08A; --ok-bg:#1B3526; --bad:#FF9A73; --bad-bg:#3C2018; --idle-bg:#222E29;
+  --c-machine:#5AA9F0; --c-material:#7CCB7F; --c-method:#E3B341; --c-man:#FF9A73; --c-env:#A5AEB8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--band)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--band);color:var(--band-ink);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+header.top h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:.01em}
+header.top p{margin:2px 0 0;font-size:.82rem;opacity:.85;font-family:var(--mono)}
+main{max-width:760px;margin:0 auto;padding-top:14px}
+section[hidden]{display:none!important}
+h2{font-size:1.15rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=search],input[type=number],input[type=date],input[type=time],select,textarea{
+  width:100%;min-height:46px;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted);min-width:0}
+label.f span.u{font-weight:400;font-size:.78rem}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid.w2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.btn{min-height:46px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{min-height:38px;padding:6px 12px;font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{min-height:46px;border-radius:8px;border:1.5px solid var(--line);background:var(--idle-bg);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true].ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.seg button[aria-pressed=true].bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.seg button[aria-pressed=true].idle{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button[aria-pressed=true].pick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.prog{height:10px;border-radius:6px;background:var(--idle-bg);overflow:hidden;display:flex}
+.prog i{display:block;height:100%}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.85rem;margin-top:8px}
+.stats b{font-weight:600}
+.item{border-left:6px solid var(--cc,var(--line))}
+.item.s-ok{background:linear-gradient(0deg,var(--surface),var(--surface)) padding-box}
+.item .tag{font-size:.75rem;font-weight:700;color:var(--cc);letter-spacing:.04em;text-transform:uppercase;font-family:var(--mono)}
+.item h3{margin:2px 0 10px;font-size:1.02rem;line-height:1.35}
+.item details{margin-top:10px}
+.item summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.item dl{margin:6px 0 0}
+.item dt{font-size:.78rem;font-weight:700;color:var(--muted);margin-top:8px}
+.item dd{margin:2px 0 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.badge.bad{background:var(--bad-bg);color:var(--bad)} .badge.ok{background:var(--ok-bg);color:var(--ok)}
+.rec{display:grid;gap:4px}
+.rec .meta{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.rec .vals{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.88rem}
+.empty{text-align:center;color:var(--muted);padding:26px 12px;border:1.5px dashed var(--line);border-radius:10px;margin-bottom:12px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;font-size:.9rem}
+.bar .t{height:16px;background:var(--idle-bg);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--bad)}
+.bar .n{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.78rem;color:var(--muted)}
+td.mono{font-family:var(--mono)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:26px;height:26px;margin-top:2px;flex:0 0 auto;accent-color:var(--accent)}
+.check .tx{min-width:0}
+.check .tx small{display:block;color:var(--muted)}
+.check.done .tx b{text-decoration:line-through;color:var(--muted)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--band);display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav.tabs button{min-height:54px;border:0;background:transparent;color:var(--band-ink);opacity:.72;font-weight:600;font-size:.82rem;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{opacity:1;background:rgba(255,255,255,.14)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:40;font-weight:600;max-width:90vw}
+.note{font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.prog i,.bar .t i{transition:width .25s}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <h1>Winder 4M1E หน้างาน</h1>
+  <p>ม้วนไหลใน · 3125-0006149-00 · LL 700×2000×0.17 FLM58</p>
+</header>
+
+<main>
+<!-- ============ ตรวจ ============ -->
+<section id="v-check">
+  <div class="card">
+    <h2>รายการตรวจ 4M1E</h2>
+    <p class="sub">ค้นหาจุดตรวจ แล้วกดผลตรวจ ปกติ หรือ ผิดปกติ ข้อมูลเก็บในเครื่องนี้อัตโนมัติ</p>
+    <input type="search" id="q" placeholder="ค้นหา เช่น ลม, แกน, tension, สายพาน" aria-label="ค้นหาจุดตรวจ" autocomplete="off">
+    <div class="chips" id="cats" role="group" aria-label="กรองตามหมวด" style="margin-top:10px"></div>
+    <div class="row" id="stf" role="group" aria-label="กรองตามสถานะ"></div>
+    <div style="margin-top:12px">
+      <div class="prog" id="prog" aria-hidden="true"></div>
+      <div class="stats" id="pstats"></div>
+    </div>
+  </div>
+  <div id="list"></div>
+</section>
+
+<!-- ============ บันทึกม้วน ============ -->
+<section id="v-rec" hidden>
+  <div class="card">
+    <h2>บันทึกม้วน</h2>
+    <p class="sub">บันทึกทุกม้วน ทั้งที่เกิดและไม่เกิดอาการ ไม่เช่นนั้นเปรียบเทียบสาเหตุไม่ได้</p>
+    <form id="f" autocomplete="off">
+      <div class="grid">
+        <label class="f">วันที่<input type="date" id="f_date"></label>
+        <label class="f">เวลา<input type="time" id="f_time"></label>
+        <label class="f">กะ<select id="f_shift"><option value="">-</option><option>เช้า</option><option>บ่าย</option><option>ดึก</option></select></label>
+        <label class="f">ผู้ปฏิบัติงาน<input type="text" id="f_op"></label>
+        <label class="f">ใบสั่งงาน / ล็อตฟิล์ม<input type="text" id="f_job" placeholder="L2261107961 / ล็อต"></label>
+        <label class="f">ล็อตแกนกระดาษ<input type="text" id="f_core"></label>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div><div class="note" style="font-weight:600;margin-bottom:4px">แกน</div><div class="seg" data-f="shaft"><button type="button" class="pick" data-v="A">A</button><button type="button" class="pick" data-v="B">B</button></div></div>
+        <div><div class="note" style="font-weight:600;margin-bottom:4px">Upper / Lower</div><div class="seg" data-f="ul"><button type="button" class="pick" data-v="Upper">Upper</button><button type="button" class="pick" data-v="Lower">Lower</button></div></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="note" style="font-weight:600;margin-bottom:4px">ผลของม้วนนี้</div>
+        <div class="seg" data-f="occ"><button type="button" class="ok" data-v="ไม่เกิด">ไม่เกิดอาการ</button><button type="button" class="bad" data-v="เกิด">เกิดอาการ</button></div>
+      </div>
+      <div id="symp" hidden style="margin-top:12px">
+        <div class="grid w2">
+          <label class="f">ลักษณะอาการ<select id="f_sym"><option value="">-</option><option>ไหลเข้าด้านใน</option><option>ไหลออก</option><option>ไหลทั้งม้วน</option><option>ไหลเฉพาะบางชั้น</option><option>อื่นๆ</option></select></label>
+          <label class="f">ตำแหน่งในแนวกว้าง<select id="f_pos"><option value="">-</option><option>ซ้าย</option><option>กลาง</option><option>ขวา</option><option>ทั้งหน้ากว้าง</option></select></label>
+          <label class="f">จังหวะที่เกิด<select id="f_tim"><option value="">-</option><option>หลังตัดเปลี่ยนม้วนทันที</option><option>ช่วงกลางม้วน</option><option>ช่วงท้ายม้วน</option></select></label>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <label class="f">Ø ม้วน<span class="u">mm (หน้าจอแสดง Present dia.)</span><input type="number" inputmode="decimal" id="f_dia"></label>
+        <label class="f">ความยาว<span class="u">m (Length)</span><input type="number" inputmode="decimal" id="f_len"></label>
+        <label class="f">Line speed<span class="u">m/min</span><input type="number" inputmode="decimal" id="f_ls"></label>
+        <label class="f">Winder speed<span class="u">m/min</span><input type="number" inputmode="decimal" id="f_ws"></label>
+        <label class="f">Present tension<span class="u">N</span><input type="number" inputmode="decimal" id="f_ten"></label>
+        <label class="f">Present press<span class="u">N</span><input type="number" inputmode="decimal" id="f_prs"></label>
+        <label class="f">FPC Pattern<select id="f_pat"><option value="">-</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label class="f">อุณหภูมิห้อง<span class="u">°C</span><input type="number" inputmode="decimal" id="f_tmp"></label>
+        <label class="f">ความชื้น<span class="u">%RH</span><input type="number" inputmode="decimal" id="f_hum"></label>
+        <label class="f">แรงดันลม<span class="u">MPa</span><input type="number" inputmode="decimal" id="f_air"></label>
+      </div>
+      <label class="f" style="margin-top:12px">หมายเหตุ<textarea id="f_note"></textarea></label>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" type="submit" style="flex:1 1 180px">บันทึกม้วนนี้</button>
+        <button class="btn" type="button" id="f_clear">ล้างฟอร์ม</button>
+      </div>
+    </form>
+  </div>
+  <h2 style="margin:18px 0 8px">ม้วนที่บันทึกแล้ว <span id="rcount" class="note"></span></h2>
+  <div id="rlist"></div>
+</section>
+
+<!-- ============ สรุป ============ -->
+<section id="v-sum" hidden>
+  <div class="card">
+    <h2>สรุปรูปแบบการเกิด</h2>
+    <p class="sub" id="sumhead"></p>
+    <div id="sumbody"></div>
+  </div>
+</section>
+
+<!-- ============ แผน ============ -->
+<section id="v-plan" hidden>
+  <div class="card">
+    <h2>ตรวจก่อนวันนี้ / พรุ่งนี้</h2>
+    <div id="qw"></div>
+  </div>
+  <div class="card">
+    <h2>ลำดับการวิเคราะห์</h2>
+    <p class="sub">ติ๊กเมื่อทำขั้นนั้นเสร็จ</p>
+    <div id="plan"></div>
+  </div>
+  <div class="card">
+    <h2>ข้อสังเกตจากรูปหน้างาน</h2>
+    <p class="sub">ยืนยันหน้างานอีกครั้งก่อนสรุป</p>
+    <div id="obs"></div>
+  </div>
+</section>
+
+<!-- ============ ส่งออก ============ -->
+<section id="v-exp" hidden>
+  <div class="card">
+    <h2>ส่งออกข้อมูล</h2>
+    <p class="sub">ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย ควรส่งออกทุกกะ</p>
+    <div class="grid w2">
+      <div class="card" style="margin:0">
+        <b>บันทึกม้วน</b><div class="note" id="e_rc" style="margin-bottom:10px"></div>
+        <div class="row"><button class="btn primary small" data-exp="rec-save">บันทึกไฟล์ CSV</button><button class="btn small" data-exp="rec-copy">คัดลอก</button></div>
+      </div>
+      <div class="card" style="margin:0">
+        <b>ผลตรวจ 4M1E</b><div class="note" id="e_cc" style="margin-bottom:10px"></div>
+        <div class="row"><button class="btn primary small" data-exp="chk-save">บันทึกไฟล์ CSV</button><button class="btn small" data-exp="chk-copy">คัดลอก</button></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">ไฟล์ CSV เปิดด้วย Excel หรือวางต่อใน Check sheet ได้ ถ้าบันทึกไฟล์ไม่ได้ในมุมมองนี้ ให้ใช้ปุ่มคัดลอกแล้ววางในโน้ตหรือแชท</p>
+  </div>
+  <div class="card">
+    <h2>ล้างข้อมูล</h2>
+    <p class="sub">ล้างผลตรวจและบันทึกทั้งหมดในเครื่องนี้</p>
+    <button class="btn" id="wipe">ล้างข้อมูลทั้งหมด</button>
+  </div>
+</section>
+</main>
+
+<div id="toast" hidden role="status"></div>
+
+<nav class="tabs" aria-label="เมนูหลัก">
+  <button data-tab="check" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>ตรวจ</button>
+  <button data-tab="rec"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>บันทึก</button>
+  <button data-tab="sum"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>สรุป</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>แผน</button>
+  <button data-tab="exp"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>ส่งออก</button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var CATS=[["Machine","เครื่องจักร","--c-machine"],["Material","วัตถุดิบ","--c-material"],["Method","วิธีการ","--c-method"],["Man","คน","--c-man"],["Environment","สภาพแวดล้อม","--c-env"]];
+var RAW=[
+["Machine","ระบบควบคุม Tension/Press","ดูค่า Present Tension/Press เทียบ Initial ตลอดการพันม้วน ดึง Trend จาก HMI/PLC ถ้าไม่มีให้ถ่ายวิดีโอหน้าจอเป็นช่วงๆ ตลอดม้วน","ค่าไหลลื่น ไม่กระโดด/แกว่ง"],
+["Machine","Load cell / เซนเซอร์วัด Tension","สอบเทียบด้วยน้ำหนักมาตรฐาน เช็กค่า zero ทั้ง Upper/Lower","ค่าตรงกับน้ำหนักมาตรฐาน ทั้ง 2 ฝั่งใกล้เคียงกัน"],
+["Machine","Contact roll / Press roll","วัดแรงกดจริงเทียบค่าที่แสดง ตรวจความขนานกับแกน ผิวสึกหรือสกปรก ตรวจลมที่กระบอกกด","แรงกดจริงตรงกับ HMI, roll ขนาน, ผิวสะอาด"],
+["Machine","แกนพัน (Air shaft / Chuck)","ตรวจแรงลมในแกน รั่วซึม ลูกกลิ้ง/Lug ที่กางล็อกแกนกระดาษสึกไหม เทียบแกน A กับ B และ Upper กับ Lower","แรงลมนิ่ง ไม่รั่ว, แกน A/B ไม่ต่างกัน"],
+["Machine","Core Fix / Chuck","ตรวจว่าจับแกนแน่นสม่ำเสมอทุกครั้ง (Core Fix ON, Chuck CLOSE)","จับแน่นทุกครั้ง ไม่ลื่น"],
+["Machine","มอเตอร์ Winding / Take-out axis","ดูกระแสมอเตอร์ระหว่างพัน มีการแกว่งไหม ตรวจ Inverter/Drive alarm ย้อนหลัง","กระแสนิ่ง ไม่มี alarm ผิดปกติ"],
+["Machine","สายพาน/เฟืองส่งกำลัง","ตรวจความตึงสายพาน ฟันสึก Backlash เสียงผิดปกติ ส่องไฟสโตรบหรือถ่ายวิดีโอสโลว์โมชันดูการสะดุด","ไม่มีการสะดุด/ลื่น/ฟันสึก"],
+["Machine","ความเร็ว Line vs Winder","บันทึก Line speed และ Winder speed ตลอดช่วงพัน ดู Line ratio ว่านิ่งที่ 100% ไหม","Line ratio นิ่ง ความต่างความเร็วคงที่"],
+["Machine","Turret / Core change","ตรวจจังหวะตัดเปลี่ยนม้วน เทปปลายฟิล์มเกาะแกนใหม่ดีไหม (โฟกัสถ้าอาการเกิดหลัง Turret บ่อย)","ตัดเปลี่ยนเรียบ ปลายฟิล์มเกาะแกนแน่น"],
+["Machine","Guide roll / Spreader / Idle roll","ตรวจว่าหมุนฟรี ลูกปืนไม่ฝืด ลูกกลิ้งไม่โยกหรือเบี้ยว (ทำให้ Tension แกว่ง)","หมุนลื่น ไม่โยก"],
+["Machine","Static eliminator","ตรวจว่าทำงานจริง วัดประจุที่ผิวฟิล์ม","ประจุสถิตต่ำตามสเปคเครื่องวัด"],
+["Material","ฟิล์มเอง","วัดความหนา (กระจายทั้งหน้ากว้างดู Profile) ผิวสัมผัส/ค่า COF สารหล่อลื่น (Slip agent) ที่ผิวเปลี่ยนตามล็อต","ความหนา/COF อยู่ในสเปค ไม่ต่างระหว่างม้วนดี-เสีย"],
+["Material","ล็อตวัตถุดิบ/สูตร (FLM58)","เทียบม้วนที่เสียกับม้วนที่ดีว่าอยู่ล็อตหรือสูตรเดียวกันไหม","ไม่พบความสัมพันธ์กับล็อตเฉพาะ"],
+["Material","แกนกระดาษ","วัดเส้นผ่านศูนย์กลางใน/นอกจริง ความกลม ความหนาผนัง ผิวแกน (แกนหลวมหรือผิวลื่นทำให้ไหล)","พอดีกับแกนลม ไม่หลวม"],
+["Material","เทปยึดปลายฟิล์ม","ตรวจชนิด ความเหนียว และตำแหน่งการติดบนแกน","ชนิดเดียวกัน ติดตำแหน่งเดิมทุกครั้ง"],
+["Material","ผิวฟิล์ม (Bloom/ฝุ่น/น้ำมัน)","ตรวจผิวลื่นผิดปกติจากการปนเปื้อน","ผิวสะอาด ไม่ลื่นผิดปกติ"],
+["Method","ค่า Setting","ถ่ายรูปหรือบันทึกค่า Tension/Press/Pattern ทุกครั้งที่เปลี่ยนงาน เทียบกับมาตรฐาน (WI หรือสูตรการผลิต)","ตรงกับมาตรฐาน"],
+["Method","มาตรฐานตั้งค่าตามความหนาฟิล์ม","ตรวจตารางที่ติดข้างตู้ควบคุมว่าสินค้า 0.17 mm ใช้ค่าถูกต้อง","ใช้ค่าตามตารางตรงความหนา"],
+["Method","ขั้นตอนเปลี่ยนม้วน/ใส่แกน","ตรวจว่าทุกคนทำเหมือนกัน (ตำแหน่งแกน แรงลม การติดเทป ตั้งสวิตช์) ถ่ายวิดีโอเทียบระหว่างกะ","ทุกกะทำเหมือนกันตาม WI"],
+["Method","ความเร็วระหว่างผลิต","ตรวจว่ามีการเร่ง/ลดความเร็วช่วงใดหรือไม่","ความเร็วนิ่งตามแผน"],
+["Method","การเปลี่ยน Pattern ระหว่างงาน","บันทึกว่าใครเปลี่ยน เมื่อไหร่ ด้วยเหตุผลอะไร","ไม่มีการเปลี่ยนโดยไม่บันทึก"],
+["Method","การแก้ปัญหาเฉพาะหน้า","ตรวจว่ามีการปรับค่า 'ตามความรู้สึก' ซึ่งทำให้เหตุการณ์ซ้ำยาก","ทุกการปรับต้องมีบันทึก"],
+["Man","ความต่างระหว่างกะ/พนักงาน","แยกสถิติการเกิดตามผู้ปฏิบัติงานและกะ (ดูแท็บ สรุป)","อัตราการเกิดไม่ต่างกันมากระหว่างกะ/คน"],
+["Man","ทักษะ/การอบรม","ตรวจพนักงานใหม่หรือมีประสบการณ์ ปฏิบัติตาม WI หรือไม่","ผ่านการอบรม ทำตาม WI"],
+["Man","การตั้งค่าและการสังเกต","ตรวจว่าพนักงานเช็กค่า Tension/Press ระหว่างพันหรือไม่","มีการเช็กตามรอบที่กำหนด"],
+["Man","การสื่อสารส่งต่องาน","ตรวจว่าข้อมูลการปรับตั้งส่งต่อระหว่างกะครบหรือไม่","บันทึกส่งต่อครบ"],
+["Environment","อุณหภูมิ/ความชื้นห้อง","ติดเครื่องวัดและบันทึกควบคู่กับเวลาที่เกิดอาการ (ฟิล์มยืดหยุ่นและแรงเสียดทานเปลี่ยนตามอุณหภูมิ)","ไม่พบความสัมพันธ์กับช่วงอุณหภูมิ/ความชื้น"],
+["Environment","ลมและฝุ่น","ตรวจลมจากแอร์หรือพัดลมที่พัดผ่านม้วน","ไม่มีลมพัดผ่านม้วน"],
+["Environment","ไฟฟ้าสถิต","วัดประจุที่ผิวฟิล์มก่อนเข้า Winder","ประจุต่ำ"],
+["Environment","แรงดันลมโรงงาน (Air supply)","ตรวจว่าลมที่ใช้กับ Chuck, Press, แกนลม ตกเป็นช่วงๆ ตอนมีเครื่องอื่นใช้ลมพร้อมกันไหม (สาเหตุ 'สุ่ม' ที่พบบ่อย)","แรงดันนิ่งตลอดช่วงพัน"],
+["Environment","ไฟฟ้า","ตรวจแรงดันไฟตก/สัญญาณรบกวนกับ Drive","แรงดันนิ่ง ไม่มี noise"]
+];
+var cnt={}; var ITEMS=RAW.map(function(r){cnt[r[0]]=(cnt[r[0]]||0)+1;return {id:({Machine:"MC",Material:"MT",Method:"MD",Man:"MN",Environment:"EN"})[r[0]]+cnt[r[0]],cat:r[0],pt:r[1],how:r[2],crit:r[3]};});
+var QW=[["สอบเทียบ Load cell และเช็กค่า Tension/Press จริงเทียบ HMI","Machine"],["วัดขนาดแกนกระดาษและเช็กแรงลมใน Air shaft / Chuck","Machine + Material"],["ดู Trend แรงดันลมโรงงานช่วงที่เกิดอาการ","Environment"],["เช็กสายพาน/เฟืองส่งกำลัง และ Idle/Guide roll","Machine"],["เทียบกะ/ผู้ปฏิบัติงานและวิธีเปลี่ยนม้วน","Man + Method"],["ตรวจล็อตฟิล์ม/ความหนา/ไฟฟ้าสถิต","Material + Environment"]];
+var PLAN=[["เก็บข้อมูลทุกม้วน","บันทึกทั้งม้วนที่เกิดและไม่เกิด อย่างน้อย 20–30 ม้วน (1–2 สัปดาห์) พร้อม Trend Tension/Press/ความเร็ว/แรงดันลม"],["แยกกลุ่ม (Stratify)","ดูแท็บ สรุป ว่าแกน/Upper-Lower/กะ/ตำแหน่ง/จังหวะ ใดเกิดบ่อยผิดปกติ"],["Is / Is-not","เกิดที่ไหน-ไม่เกิดที่ไหน เมื่อไหร่-ไม่เกิดเมื่อไหร่ ความต่างสองฝั่งคือเบาะแส"],["เทียบม้วนดี-ม้วนเสีย","ค่าเครื่อง วัสดุ แกน (ดูตารางค่าเฉลี่ยในแท็บ สรุป)"],["ตั้งสมมติฐาน + Why-Why","แกนหลวม, Tension/Press แกว่ง, ลมตก, ตัดเปลี่ยนม้วนมีปัญหา แล้วถามทำไมลงให้ถึงรากสาเหตุ"],["ทดสอบทีละปัจจัย","เปลี่ยนตัวแปรเดียว: สลับแกน A/B, เปลี่ยนล็อตแกน, ปรับ Tension ±10%, ใช้ Pattern อื่น"],["แก้ไขและป้องกันซ้ำ","ปรับ WI, ทำ Checklist, ตั้ง PM จุดที่พบ"]];
+var OBS=["Tension 133 N ที่ Ø479 mm สอดคล้องกับ Pattern 2 (Taper 100% ที่แกน 106 mm ลดเหลือ 80% ที่ 800 mm) น่าจะไม่ใช่ปัญหาการคำนวณ Taper","Pattern 1/2/3 ต่างกันมาก (Pattern 1: Tension ลดเหลือ 50%, Press เพิ่มเป็น 150%) ยืนยันว่า Pattern 2 เป็นค่ามาตรฐานของสินค้านี้ และไม่มีใครสลับหรือแก้ระหว่างผลิต","Winding Control = SPEED CONTROL, CR1 Control = NON DRIVE เทียบกับงานอื่นที่ไม่เกิดปัญหาว่าเป็นโหมดมาตรฐานหรือไม่","มีสายพาน/เฟืองส่งกำลังที่ทำให้ความเร็วหรือแรงบิดสะดุดเป็นช่วงๆ ได้"];
+
+/* ---------- storage ---------- */
+var KEY="winder4m1e_v1", mem=null;
+function blank(){return {chk:{},rec:[],qw:{},plan:{},form:{shaft:"",ul:"",occ:""}};}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);var b=blank();for(var k in b)if(!(k in o))o[k]=b[k];return o;}}catch(e){}return mem||blank();}
+var S=load();
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function catInfo(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i];return CATS[0];}
+var toastT; function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},2600);}
+function pad(n){return n<10?"0"+n:""+n;}
+function nowParts(){var d=new Date();return [d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),pad(d.getHours())+":"+pad(d.getMinutes())];}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:null;}
+
+/* ---------- tabs ---------- */
+var TABS=["check","rec","sum","plan","exp"];
+function go(t){TABS.forEach(function(x){$("v-"+x).hidden=(x!==t);});
+  document.querySelectorAll("nav.tabs button").forEach(function(b){if(b.dataset.tab===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  if(t==="sum")renderSum(); if(t==="exp")renderExp(); window.scrollTo(0,0);}
+document.querySelectorAll("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.tab);});});
+
+/* ---------- checklist ---------- */
+var fCat="all", fSt="all", fQ="";
+function buildFilters(){
+  var c=$("cats"); c.textContent="";
+  var all=[["all","ทั้งหมด"]].concat(CATS.map(function(x){return [x[0],x[1]];}));
+  all.forEach(function(x){var b=el("button","chip",x[1]);b.type="button";b.setAttribute("aria-pressed",fCat===x[0]);b.addEventListener("click",function(){fCat=x[0];buildFilters();renderCheck();});c.appendChild(b);});
+  var s=$("stf"); s.textContent="";
+  [["all","ทุกสถานะ"],["none","ยังไม่ตรวจ"],["bad","ผิดปกติ"],["ok","ปกติ"]].forEach(function(x){var b=el("button","chip",x[1]);b.type="button";b.setAttribute("aria-pressed",fSt===x[0]);b.addEventListener("click",function(){fSt=x[0];buildFilters();renderCheck();});s.appendChild(b);});
+}
+function stOf(id){return (S.chk[id]&&S.chk[id].s)||"";}
+function renderCheck(){
+  var done=0,bad=0,ok=0;
+  ITEMS.forEach(function(i){var s=stOf(i.id);if(s==="ok"){ok++;done++;}else if(s==="bad"){bad++;done++;}});
+  var tot=ITEMS.length;
+  var p=$("prog");p.textContent="";
+  var a=el("i");a.style.width=(ok/tot*100)+"%";a.style.background="var(--ok)";
+  var b=el("i");b.style.width=(bad/tot*100)+"%";b.style.background="var(--bad)";
+  p.appendChild(a);p.appendChild(b);
+  var ps=$("pstats");ps.textContent="";
+  [["ตรวจแล้ว",done+"/"+tot],["ปกติ",ok],["ผิดปกติ",bad]].forEach(function(x){var s=el("span");s.appendChild(document.createTextNode(x[0]+" "));s.appendChild(el("b",null,String(x[1])));ps.appendChild(s);});
+  var q=fQ.trim().toLowerCase();
+  var list=$("list");list.textContent="";
+  var shown=0;
+  ITEMS.forEach(function(it){
+    var st=stOf(it.id);
+    if(fCat!=="all"&&it.cat!==fCat)return;
+    if(fSt==="none"&&st)return; if(fSt==="ok"&&st!=="ok")return; if(fSt==="bad"&&st!=="bad")return;
+    if(q){var hay=(it.pt+" "+it.how+" "+it.crit+" "+it.cat+" "+catInfo(it.cat)[1]+" "+((S.chk[it.id]&&S.chk[it.id].n)||"")).toLowerCase();
+      if(q.split(/\s+/).some(function(w){return hay.indexOf(w)<0;}))return;}
+    shown++;
+    var ci=catInfo(it.cat);
+    var card=el("div","card item s-"+(st||"none"));card.style.setProperty("--cc","var("+ci[2]+")");
+    card.appendChild(el("div","tag",ci[0]+" · "+ci[1]));
+    card.appendChild(el("h3",null,it.pt));
+    var seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","ผลตรวจ "+it.pt);
+    [["ok","ปกติ","ok"],["bad","ผิดปกติ","bad"],["","ยังไม่ตรวจ","idle"]].forEach(function(x){
+      var bt=el("button",x[2],x[1]);bt.type="button";bt.setAttribute("aria-pressed",(st===x[0]));
+      bt.addEventListener("click",function(){var o=S.chk[it.id]||{};o.s=x[0];S.chk[it.id]=o;save();renderCheck();});
+      seg.appendChild(bt);});
+    card.appendChild(seg);
+    var d=el("details");
+    if(q||st==="bad"||(S.chk[it.id]&&S.chk[it.id].n))d.open=true;
+    d.appendChild(el("summary",null,"วิธีตรวจ เกณฑ์ และบันทึกผล"));
+    var dl=el("dl");
+    dl.appendChild(el("dt",null,"วิธีเก็บข้อมูล"));dl.appendChild(el("dd",null,it.how));
+    dl.appendChild(el("dt",null,"เกณฑ์ที่คาดหวัง"));dl.appendChild(el("dd",null,it.crit));
+    d.appendChild(dl);
+    var lab=el("label","f");lab.style.marginTop="10px";lab.appendChild(document.createTextNode("ผลที่พบ / ข้อสังเกต"));
+    var ta=el("textarea");ta.id="n_"+it.id;ta.value=(S.chk[it.id]&&S.chk[it.id].n)||"";
+    ta.addEventListener("input",function(){var o=S.chk[it.id]||{};o.n=ta.value;S.chk[it.id]=o;save();});
+    lab.appendChild(ta);d.appendChild(lab);
+    card.appendChild(d);list.appendChild(card);
+  });
+  if(!shown){list.appendChild(el("div","empty","ไม่พบจุดตรวจที่ตรงกับคำค้นหรือตัวกรอง"));}
+}
+$("q").addEventListener("input",function(e){fQ=e.target.value;renderCheck();});
+
+/* ---------- record form ---------- */
+var FIELDS={date:"f_date",time:"f_time",shift:"f_shift",op:"f_op",job:"f_job",core:"f_core",sym:"f_sym",pos:"f_pos",tim:"f_tim",dia:"f_dia",len:"f_len",ls:"f_ls",ws:"f_ws",ten:"f_ten",prs:"f_prs",pat:"f_pat",tmp:"f_tmp",hum:"f_hum",air:"f_air",note:"f_note"};
+var STICKY=["shift","op","job","core","pat","shaft","ul","ls","ws","tmp","hum","air"];
+function segSync(){document.querySelectorAll(".seg[data-f]").forEach(function(g){var k=g.dataset.f;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",S.form[k]===b.dataset.v);});});
+  $("symp").hidden=(S.form.occ!=="เกิด");}
+function fillForm(){var np=nowParts();
+  if(!S.form.date)S.form.date=np[0]; if(!S.form.time)S.form.time=np[1];
+  for(var k in FIELDS){$(FIELDS[k]).value=S.form[k]==null?"":S.form[k];}
+  segSync();}
+Object.keys(FIELDS).forEach(function(k){var e=$(FIELDS[k]);var h=function(){S.form[k]=e.value;save();};e.addEventListener("input",h);e.addEventListener("change",h);});
+document.querySelectorAll(".seg[data-f]").forEach(function(g){g.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){S.form[g.dataset.f]=b.dataset.v;save();segSync();});});});
+$("f_clear").addEventListener("click",function(){var keep={};STICKY.forEach(function(k){keep[k]=S.form[k];});S.form=keep;S.form.occ="";S.form.date="";S.form.time="";save();fillForm();toast("ล้างฟอร์มแล้ว (เก็บค่ากะ ล็อต Pattern ไว้)");});
+$("f").addEventListener("submit",function(e){e.preventDefault();
+  if(!S.form.occ){toast("เลือกผลของม้วนนี้ก่อน: เกิด หรือ ไม่เกิดอาการ");return;}
+  var r={ts:Date.now()};for(var k in FIELDS)r[k]=S.form[k]==null?"":S.form[k];
+  r.shaft=S.form.shaft||"";r.ul=S.form.ul||"";r.occ=S.form.occ;
+  if(r.occ!=="เกิด"){r.sym="";r.pos="";r.tim="";}
+  S.rec.unshift(r);
+  var keep={};STICKY.forEach(function(k){keep[k]=S.form[k];});S.form=keep;S.form.occ="";S.form.date="";S.form.time="";
+  S.form.dia="";S.form.len="";S.form.ten="";S.form.prs="";S.form.note="";S.form.sym="";S.form.pos="";S.form.tim="";
+  save();fillForm();renderRec();toast("บันทึกแล้ว: "+(r.occ==="เกิด"?"เกิดอาการ":"ไม่เกิดอาการ"));});
+var armed=null;
+function renderRec(){var l=$("rlist");l.textContent="";$("rcount").textContent="("+S.rec.length+")";
+  if(!S.rec.length){l.appendChild(el("div","empty","ยังไม่มีม้วนที่บันทึก กรอกฟอร์มด้านบนหลังตัดม้วนแต่ละครั้ง ค่ากะ ล็อต และ Pattern จะจำไว้ให้ม้วนถัดไป"));return;}
+  S.rec.forEach(function(r){
+    var c=el("div","card rec");
+    var top=el("div","row");top.style.justifyContent="space-between";
+    var bd=el("span","badge "+(r.occ==="เกิด"?"bad":"ok"),r.occ==="เกิด"?"เกิดอาการ":"ไม่เกิด");
+    top.appendChild(bd);
+    var del=el("button","btn small","ลบ");del.type="button";
+    del.addEventListener("click",function(){if(armed===r.ts){S.rec=S.rec.filter(function(x){return x.ts!==r.ts;});armed=null;save();renderRec();}else{armed=r.ts;del.textContent="กดอีกครั้งเพื่อลบ";setTimeout(function(){if(armed===r.ts){armed=null;del.textContent="ลบ";}},3000);}});
+    top.appendChild(del);c.appendChild(top);
+    c.appendChild(el("div","meta",[r.date,r.time,r.shift,r.op].filter(Boolean).join(" · ")));
+    var v=[];
+    if(r.shaft)v.push("แกน "+r.shaft); if(r.ul)v.push(r.ul);
+    if(r.occ==="เกิด"){if(r.sym)v.push(r.sym);if(r.pos)v.push("ตำแหน่ง"+r.pos);if(r.tim)v.push(r.tim);}
+    if(r.dia!=="")v.push("Ø"+r.dia+" mm"); if(r.len!=="")v.push(r.len+" m");
+    if(r.ten!=="")v.push("T "+r.ten+" N"); if(r.prs!=="")v.push("P "+r.prs+" N");
+    if(r.pat)v.push("Pattern "+r.pat); if(r.job)v.push(r.job);
+    c.appendChild(el("div","vals",v.join(" · ")));
+    if(r.note)c.appendChild(el("div","note",r.note));
+    l.appendChild(c);});}
+
+/* ---------- summary ---------- */
+function groupBars(title,key,opts,onlyOcc){
+  var wrap=el("div");wrap.style.marginTop="16px";wrap.appendChild(el("h2",null,title));
+  var bars=el("div","bars");var any=false;
+  opts.forEach(function(o){
+    var tot=0,occ=0;S.rec.forEach(function(r){if(String(r[key])===String(o)){tot++;if(r.occ==="เกิด")occ++;}});
+    if(!tot&&!onlyOcc)return; if(onlyOcc&&!occ)return; any=true;
+    var row=el("div","bar");row.appendChild(el("span",null,String(o)));
+    var t=el("div","t");var i=el("i");i.style.width=(onlyOcc?occ/Math.max(1,S.rec.filter(function(r){return r.occ==="เกิด";}).length):occ/tot)*100+"%";t.appendChild(i);row.appendChild(t);
+    row.appendChild(el("span","n",onlyOcc?occ+" ครั้ง":occ+"/"+tot+" ("+Math.round(occ/tot*100)+"%)"));
+    bars.appendChild(row);});
+  if(!any)bars.appendChild(el("div","note","ยังไม่มีข้อมูลในหมวดนี้"));
+  wrap.appendChild(bars);return wrap;}
+function renderSum(){
+  var b=$("sumbody");b.textContent="";
+  var tot=S.rec.length,occ=S.rec.filter(function(r){return r.occ==="เกิด";}).length;
+  $("sumhead").textContent=tot?("บันทึกแล้ว "+tot+" ม้วน เกิดอาการ "+occ+" ม้วน ("+Math.round(occ/tot*100)+"%)"+(tot<20?" · ควรมีอย่างน้อย 20–30 ม้วนก่อนสรุป":"")):"ยังไม่มีข้อมูล";
+  if(!tot){b.appendChild(el("div","empty","บันทึกม้วนในแท็บ บันทึก แล้วกลับมาดูว่าอาการเกิดกับแกน กะ หรือจังหวะใดบ่อยผิดปกติ"));return;}
+  b.appendChild(el("p","note","แถบแสดงอัตราการเกิด (เกิด/ทั้งหมด) แยกตามปัจจัย ปัจจัยที่สูงกว่าค่าอื่นชัดเจนคือเบาะแสแรก"));
+  b.appendChild(groupBars("แยกตามแกน","shaft",["A","B"]));
+  b.appendChild(groupBars("Upper / Lower","ul",["Upper","Lower"]));
+  b.appendChild(groupBars("แยกตามกะ","shift",["เช้า","บ่าย","ดึก"]));
+  b.appendChild(groupBars("แยกตาม Pattern","pat",["1","2","3"]));
+  b.appendChild(groupBars("ตำแหน่งที่เกิด (เฉพาะม้วนที่เกิด)","pos",["ซ้าย","กลาง","ขวา","ทั้งหน้ากว้าง"],true));
+  b.appendChild(groupBars("จังหวะที่เกิด (เฉพาะม้วนที่เกิด)","tim",["หลังตัดเปลี่ยนม้วนทันที","ช่วงกลางม้วน","ช่วงท้ายม้วน"],true));
+  b.appendChild(groupBars("ลักษณะอาการ","sym",["ไหลเข้าด้านใน","ไหลออก","ไหลทั้งม้วน","ไหลเฉพาะบางชั้น","อื่นๆ"],true));
+  var w=el("div");w.style.marginTop="16px";w.appendChild(el("h2",null,"ค่าเฉลี่ย: เกิด เทียบ ไม่เกิด"));
+  var tw=el("div","tblwrap"),tb=el("table"),hd=el("tr");
+  ["ค่า","เกิด","ไม่เกิด","ต่าง"].forEach(function(h){hd.appendChild(el("th",null,h));});tb.appendChild(hd);
+  [["dia","Ø ม้วน (mm)"],["len","ความยาว (m)"],["ls","Line speed"],["ws","Winder speed"],["ten","Tension (N)"],["prs","Press (N)"],["tmp","อุณหภูมิ (°C)"],["hum","ความชื้น (%)"],["air","แรงดันลม (MPa)"]].forEach(function(f){
+    function avg(flag){var a=S.rec.filter(function(r){return (r.occ==="เกิด")===flag&&num(r[f[0]])!==null;}).map(function(r){return num(r[f[0]]);});return a.length?{m:a.reduce(function(x,y){return x+y;},0)/a.length,n:a.length}:null;}
+    var y=avg(true),n=avg(false);if(!y&&!n)return;
+    var tr=el("tr");tr.appendChild(el("td",null,f[1]));
+    tr.appendChild(el("td","mono",y?y.m.toFixed(1)+" (n="+y.n+")":"-"));
+    tr.appendChild(el("td","mono",n?n.m.toFixed(1)+" (n="+n.n+")":"-"));
+    tr.appendChild(el("td","mono",(y&&n)?((y.m-n.m)>=0?"+":"")+(y.m-n.m).toFixed(1):"-"));
+    tb.appendChild(tr);});
+  tw.appendChild(tb);w.appendChild(tw);b.appendChild(w);}
+
+/* ---------- plan ---------- */
+function checkList(host,rows,store,prefix){host.textContent="";
+  rows.forEach(function(r,i){var id=prefix+i;var row=el("label","check"+(store[id]?" done":""));
+    var cb=el("input");cb.type="checkbox";cb.checked=!!store[id];cb.id="c_"+id;
+    cb.addEventListener("change",function(){store[id]=cb.checked;save();checkList(host,rows,store,prefix);});
+    var tx=el("div","tx");tx.appendChild(el("b",null,r[0]));if(r[1])tx.appendChild(el("small",null,r[1]));
+    row.appendChild(cb);row.appendChild(tx);host.appendChild(row);});}
+function renderPlan(){checkList($("qw"),QW,S.qw,"q");checkList($("plan"),PLAN,S.plan,"p");
+  var o=$("obs");o.textContent="";OBS.forEach(function(t){var p=el("p",null,t);p.style.margin="0 0 10px";o.appendChild(p);});}
+
+/* ---------- export ---------- */
+function q(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function recCSV(){var h=["ลำดับ","วันที่","เวลา","กะ","ผู้ปฏิบัติงาน","ใบสั่งงาน/ล็อตฟิล์ม","ล็อตแกนกระดาษ","แกน","Upper/Lower","เกิดอาการ?","ลักษณะอาการ","ตำแหน่ง","จังหวะที่เกิด","Ø ม้วน (mm)","ความยาว (m)","Line speed","Winder speed","Tension (N)","Press (N)","Pattern","อุณหภูมิ","ความชื้น","แรงดันลม","หมายเหตุ"];
+  var rows=S.rec.slice().reverse().map(function(r,i){return [i+1,r.date,r.time,r.shift,r.op,r.job,r.core,r.shaft,r.ul,r.occ,r.sym,r.pos,r.tim,r.dia,r.len,r.ls,r.ws,r.ten,r.prs,r.pat,r.tmp,r.hum,r.air,r.note];});
+  return [h].concat(rows).map(function(r){return r.map(q).join(",");}).join("\r\n");}
+function chkCSV(){var h=["รหัส","หมวด","จุดตรวจ","วิธีเก็บข้อมูล","เกณฑ์","สถานะ","ผลที่พบ"];
+  var rows=ITEMS.map(function(i){var c=S.chk[i.id]||{};return [i.id,i.cat,i.pt,i.how,i.crit,c.s==="ok"?"ปกติ":c.s==="bad"?"ผิดปกติ":"ยังไม่ตรวจ",c.n||""];});
+  return [h].concat(rows).map(function(r){return r.map(q).join(",");}).join("\r\n");}
+function renderExp(){$("e_rc").textContent=S.rec.length+" ม้วน";var d=0;ITEMS.forEach(function(i){if(stOf(i.id))d++;});$("e_cc").textContent="ตรวจแล้ว "+d+" จาก "+ITEMS.length+" จุด";}
+function copyText(t){var ok=false;
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);toast(ok?"คัดลอกแล้ว":"คัดลอกไม่ได้ในมุมมองนี้");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("คัดลอกแล้ว");},fb);}else fb();}
+var dlP=null;
+function getDl(){if(!dlP){dlP=(window.claude&&window.claude.use)?window.claude.use("downloads").catch(function(){return null;}):Promise.resolve(null);}return dlP;}
+function saveFile(name,text){getDl().then(function(dl){if(!dl){try{var bl=new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"});var u=URL.createObjectURL(bl);var a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u);},4000);toast("บันทึกไฟล์แล้ว");}catch(e){toast("บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน");}return;}
+  dl.save({filename:name,data:"﻿"+text}).then(function(){toast("บันทึกไฟล์แล้ว");},function(e){toast(e&&e.code==="declined"?"ยกเลิกการบันทึก":"บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน");});});}
+document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.exp,d=nowParts()[0];
+  if(k==="rec-save")saveFile("บันทึกม้วน_"+d+".csv",recCSV()); else if(k==="rec-copy")copyText(recCSV());
+  else if(k==="chk-save")saveFile("ผลตรวจ4M1E_"+d+".csv",chkCSV()); else copyText(chkCSV());});});
+var wipeArm=false;
+$("wipe").addEventListener("click",function(){var b=$("wipe");if(!wipeArm){wipeArm=true;b.textContent="กดอีกครั้งเพื่อยืนยันล้างทั้งหมด";setTimeout(function(){wipeArm=false;b.textContent="ล้างข้อมูลทั้งหมด";},4000);return;}
+  wipeArm=false;b.textContent="ล้างข้อมูลทั้งหมด";S=blank();save();fillForm();renderCheck();renderRec();renderPlan();renderExp();toast("ล้างข้อมูลแล้ว");});
+
+/* ---------- boot ---------- */
+buildFilters();renderCheck();fillForm();renderRec();renderPlan();renderExp();
+})();
+</script>
+
+</body>
+</html>
