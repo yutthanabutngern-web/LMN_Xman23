@@ -113,6 +113,9 @@ nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-
 nav.tabs button[aria-current=page]{opacity:1;background:rgba(255,255,255,.14)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:40;font-weight:600;max-width:90vw}
 .note{font-size:.82rem;color:var(--muted)}
+.syncchip{margin-top:6px;min-height:34px;padding:3px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:var(--band-ink);font-size:.82rem;font-weight:600;cursor:pointer}
+.syncchip.err{border-color:#FF9A73;color:#FFB79C}
+.url{font-family:var(--mono);font-size:.85rem}
 @media (prefers-reduced-motion:no-preference){.prog i,.bar .t i{transition:width .25s}}
 </style>
 </head>
@@ -122,6 +125,7 @@ nav.tabs button[aria-current=page]{opacity:1;background:rgba(255,255,255,.14)}
 <header class="top">
   <h1>Winder 4M1E หน้างาน</h1>
   <p>ม้วนไหลใน · 3125-0006149-00 · LL 700×2000×0.17 FLM58</p>
+  <button id="sync" type="button" class="syncchip" aria-live="polite"></button>
 </header>
 
 <main>
@@ -223,6 +227,22 @@ nav.tabs button[aria-current=page]{opacity:1;background:rgba(255,255,255,.14)}
 <!-- ============ ส่งออก ============ -->
 <section id="v-exp" hidden>
   <div class="card">
+    <h2>ข้อมูลกลาง</h2>
+    <p class="sub">ข้อมูลเก็บที่เซิร์ฟเวอร์กลาง ทุกเครื่องเห็นข้อมูลชุดเดียวกัน ถ้าผู้ดูแลตั้งรหัสทีมไว้ ให้ใส่รหัสที่นี่ครั้งเดียว</p>
+    <div class="grid w2">
+      <label class="f">ชื่อของคุณ<input type="text" id="s_me" placeholder="ใช้เป็นผู้ปฏิบัติงานเริ่มต้น"></label>
+      <label class="f">รหัสทีม<input type="text" id="s_tok" autocapitalize="off" autocomplete="off"></label>
+    </div>
+    <label class="f" style="margin-top:10px">ที่อยู่เซิร์ฟเวอร์อื่น (เว้นว่างถ้าใช้เซิร์ฟเวอร์ของเว็บนี้)<input type="text" id="s_ep" class="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"></label>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary small" id="s_go" type="button">บันทึกและเชื่อมต่อ</button>
+      <button class="btn small" id="s_link" type="button">คัดลอกลิงก์ตั้งค่าส่งให้ทีม</button>
+    </div>
+    <p class="note" id="s_stat" style="margin-top:10px"></p>
+    <p class="note">ลิงก์ตั้งค่ามีรหัสทีมฝังอยู่ ส่งให้เฉพาะคนในทีม ผู้รับเปิดลิงก์ครั้งเดียวเครื่องจะตั้งค่าให้เอง</p>
+    <p class="note"><a href="/board" target="_blank" rel="noopener">เปิดบอร์ดข้อมูลสด</a> (เหมาะเปิดค้างบนจอหน้างาน ถ้ามีรหัสทีมให้ต่อท้ายลิงก์ด้วย ?token=รหัส)</p>
+  </div>
+  <div class="card">
     <h2>ส่งออกข้อมูล</h2>
     <p class="sub">ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย ควรส่งออกทุกกะ</p>
     <div class="grid w2">
@@ -239,7 +259,7 @@ nav.tabs button[aria-current=page]{opacity:1;background:rgba(255,255,255,.14)}
   </div>
   <div class="card">
     <h2>ล้างข้อมูล</h2>
-    <p class="sub">ล้างผลตรวจและบันทึกทั้งหมดในเครื่องนี้</p>
+    <p class="sub">ล้างผลตรวจและบันทึกในเครื่องนี้ ไม่ลบข้อมูลในชีตกลาง และข้อมูลจะถูกดึงกลับมาเมื่อซิงก์</p>
     <button class="btn" id="wipe">ล้างข้อมูลทั้งหมด</button>
   </div>
 </section>
@@ -252,12 +272,15 @@ nav.tabs button[aria-current=page]{opacity:1;background:rgba(255,255,255,.14)}
   <button data-tab="rec"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>บันทึก</button>
   <button data-tab="sum"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>สรุป</button>
   <button data-tab="plan"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>แผน</button>
-  <button data-tab="exp"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>ส่งออก</button>
+  <button data-tab="exp"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>ตั้งค่า</button>
 </nav>
 
 <script>
 (function(){
 "use strict";
+/* ใส่ค่าเริ่มต้นได้ แต่ถ้าเว็บเป็น public อย่าใส่รหัสทีมไว้ที่นี่ ให้ใช้ลิงก์ตั้งค่าแทน */
+var DEFAULT_ENDPOINT="/api", DEFAULT_TOKEN="";
+var openSet={};
 var CATS=[["Machine","เครื่องจักร","--c-machine"],["Material","วัตถุดิบ","--c-material"],["Method","วิธีการ","--c-method"],["Man","คน","--c-man"],["Environment","สภาพแวดล้อม","--c-env"]];
 var RAW=[
 ["Machine","ระบบควบคุม Tension/Press","ดูค่า Present Tension/Press เทียบ Initial ตลอดการพันม้วน ดึง Trend จาก HMI/PLC ถ้าไม่มีให้ถ่ายวิดีโอหน้าจอเป็นช่วงๆ ตลอดม้วน","ค่าไหลลื่น ไม่กระโดด/แกว่ง"],
@@ -299,8 +322,8 @@ var OBS=["Tension 133 N ที่ Ø479 mm สอดคล้องกับ Pat
 
 /* ---------- storage ---------- */
 var KEY="winder4m1e_v1", mem=null;
-function blank(){return {chk:{},rec:[],qw:{},plan:{},form:{shaft:"",ul:"",occ:""}};}
-function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);var b=blank();for(var k in b)if(!(k in o))o[k]=b[k];return o;}}catch(e){}return mem||blank();}
+function blank(){return {chk:{},rec:[],qw:{},plan:{},form:{shaft:"",ul:"",occ:""},me:"",ep:"",tok:"",q:[]};}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);var b=blank();for(var k in b)if(!(k in o))o[k]=b[k];o.rec.forEach(function(r,i){if(!r.id)r.id=(r.ts||Date.now())+"-m"+i;});return o;}}catch(e){}return mem||blank();}
 var S=load();
 function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -357,11 +380,11 @@ function renderCheck(){
     var seg=el("div","seg");seg.setAttribute("role","group");seg.setAttribute("aria-label","ผลตรวจ "+it.pt);
     [["ok","ปกติ","ok"],["bad","ผิดปกติ","bad"],["","ยังไม่ตรวจ","idle"]].forEach(function(x){
       var bt=el("button",x[2],x[1]);bt.type="button";bt.setAttribute("aria-pressed",(st===x[0]));
-      bt.addEventListener("click",function(){var o=S.chk[it.id]||{};o.s=x[0];S.chk[it.id]=o;save();renderCheck();});
+      bt.addEventListener("click",function(){var o=S.chk[it.id]||{};o.s=x[0];o.t=Date.now();S.chk[it.id]=o;save();pushChk(it.id);renderCheck();});
       seg.appendChild(bt);});
     card.appendChild(seg);
     var d=el("details");
-    if(q||st==="bad"||(S.chk[it.id]&&S.chk[it.id].n))d.open=true;
+    d.open=(openSet[it.id]!==undefined)?openSet[it.id]:!!(q||st==="bad"||(S.chk[it.id]&&S.chk[it.id].n));d.addEventListener("toggle",function(){openSet[it.id]=d.open;});
     d.appendChild(el("summary",null,"วิธีตรวจ เกณฑ์ และบันทึกผล"));
     var dl=el("dl");
     dl.appendChild(el("dt",null,"วิธีเก็บข้อมูล"));dl.appendChild(el("dd",null,it.how));
@@ -369,7 +392,7 @@ function renderCheck(){
     d.appendChild(dl);
     var lab=el("label","f");lab.style.marginTop="10px";lab.appendChild(document.createTextNode("ผลที่พบ / ข้อสังเกต"));
     var ta=el("textarea");ta.id="n_"+it.id;ta.value=(S.chk[it.id]&&S.chk[it.id].n)||"";
-    ta.addEventListener("input",function(){var o=S.chk[it.id]||{};o.n=ta.value;S.chk[it.id]=o;save();});
+    ta.addEventListener("input",function(){var o=S.chk[it.id]||{};o.n=ta.value;o.t=Date.now();S.chk[it.id]=o;save();clearTimeout(noteT[it.id]);noteT[it.id]=setTimeout(function(){pushChk(it.id);},1000);});
     lab.appendChild(ta);d.appendChild(lab);
     card.appendChild(d);list.appendChild(card);
   });
@@ -383,7 +406,7 @@ var STICKY=["shift","op","job","core","pat","shaft","ul","ls","ws","tmp","hum","
 function segSync(){document.querySelectorAll(".seg[data-f]").forEach(function(g){var k=g.dataset.f;g.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",S.form[k]===b.dataset.v);});});
   $("symp").hidden=(S.form.occ!=="เกิด");}
 function fillForm(){var np=nowParts();
-  if(!S.form.date)S.form.date=np[0]; if(!S.form.time)S.form.time=np[1];
+  if(!S.form.op&&S.me)S.form.op=S.me; if(!S.form.date)S.form.date=np[0]; if(!S.form.time)S.form.time=np[1];
   for(var k in FIELDS){$(FIELDS[k]).value=S.form[k]==null?"":S.form[k];}
   segSync();}
 Object.keys(FIELDS).forEach(function(k){var e=$(FIELDS[k]);var h=function(){S.form[k]=e.value;save();};e.addEventListener("input",h);e.addEventListener("change",h);});
@@ -394,7 +417,7 @@ $("f").addEventListener("submit",function(e){e.preventDefault();
   var r={ts:Date.now()};for(var k in FIELDS)r[k]=S.form[k]==null?"":S.form[k];
   r.shaft=S.form.shaft||"";r.ul=S.form.ul||"";r.occ=S.form.occ;
   if(r.occ!=="เกิด"){r.sym="";r.pos="";r.tim="";}
-  S.rec.unshift(r);
+  r.id=r.ts+"-"+Math.random().toString(36).slice(2,6);S.rec.unshift(r);enqueue({a:"add",rec:r});
   var keep={};STICKY.forEach(function(k){keep[k]=S.form[k];});S.form=keep;S.form.occ="";S.form.date="";S.form.time="";
   S.form.dia="";S.form.len="";S.form.ten="";S.form.prs="";S.form.note="";S.form.sym="";S.form.pos="";S.form.tim="";
   save();fillForm();renderRec();toast("บันทึกแล้ว: "+(r.occ==="เกิด"?"เกิดอาการ":"ไม่เกิดอาการ"));});
@@ -407,7 +430,7 @@ function renderRec(){var l=$("rlist");l.textContent="";$("rcount").textContent="
     var bd=el("span","badge "+(r.occ==="เกิด"?"bad":"ok"),r.occ==="เกิด"?"เกิดอาการ":"ไม่เกิด");
     top.appendChild(bd);
     var del=el("button","btn small","ลบ");del.type="button";
-    del.addEventListener("click",function(){if(armed===r.ts){S.rec=S.rec.filter(function(x){return x.ts!==r.ts;});armed=null;save();renderRec();}else{armed=r.ts;del.textContent="กดอีกครั้งเพื่อลบ";setTimeout(function(){if(armed===r.ts){armed=null;del.textContent="ลบ";}},3000);}});
+    del.addEventListener("click",function(){if(armed===r.ts){S.rec=S.rec.filter(function(x){return x.id!==r.id;});armed=null;save();enqueue({a:"del",id:r.id});renderRec();}else{armed=r.ts;del.textContent="กดอีกครั้งเพื่อลบ";setTimeout(function(){if(armed===r.ts){armed=null;del.textContent="ลบ";}},3000);}});
     top.appendChild(del);c.appendChild(top);
     c.appendChild(el("div","meta",[r.date,r.time,r.shift,r.op].filter(Boolean).join(" · ")));
     var v=[];
@@ -490,10 +513,62 @@ document.querySelectorAll("[data-exp]").forEach(function(b){b.addEventListener("
   else if(k==="chk-save")saveFile("ผลตรวจ4M1E_"+d+".csv",chkCSV()); else copyText(chkCSV());});});
 var wipeArm=false;
 $("wipe").addEventListener("click",function(){var b=$("wipe");if(!wipeArm){wipeArm=true;b.textContent="กดอีกครั้งเพื่อยืนยันล้างทั้งหมด";setTimeout(function(){wipeArm=false;b.textContent="ล้างข้อมูลทั้งหมด";},4000);return;}
-  wipeArm=false;b.textContent="ล้างข้อมูลทั้งหมด";S=blank();save();fillForm();renderCheck();renderRec();renderPlan();renderExp();toast("ล้างข้อมูลแล้ว");});
+  wipeArm=false;b.textContent="ล้างข้อมูลทั้งหมด";var keep={me:S.me,ep:S.ep,tok:S.tok};S=blank();S.me=keep.me;S.ep=keep.ep;S.tok=keep.tok;save();fillForm();renderCheck();renderRec();renderPlan();renderExp();toast("ล้างข้อมูลแล้ว");});
 
+/* ---------- shared sync (Google Sheets via Apps Script) ---------- */
+var noteT={}, syncState="off", lastSync="", lastErr="", busy=false, flushing=false;
+function EP(){return (S.ep||DEFAULT_ENDPOINT||"").trim();}
+function TK(){return (S.tok||DEFAULT_TOKEN||"").trim();}
+function setSync(st){if(st)syncState=st;if(!EP())syncState="off";var n=S.q.length;
+  var m={off:"ใช้ในเครื่อง · ยังไม่ต่อชีตกลาง",ok:"ซิงก์แล้ว "+lastSync,sync:"กำลังซิงก์…",pend:"รอส่ง "+n+" รายการ",err:(lastErr||"ออฟไลน์")+" · รอส่ง "+n+" รายการ"};
+  var b=$("sync");if(b){b.textContent=m[syncState];b.className="syncchip"+(syncState==="err"?" err":"");}
+  var s=$("s_stat");if(s)s.textContent="สถานะ: "+m[syncState];}
+function post(op){op.token=TK();return fetch(EP(),{method:"POST",body:JSON.stringify(op)}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||"bad");return j;});}
+function enqueue(op){S.q.push(op);save();setSync(EP()?"pend":"off");flush();}
+function pushChk(id){var o=S.chk[id];if(!o)return;
+  S.q=S.q.filter(function(x,i){return !(x.a==="chk"&&x.id===id&&(i>0||!flushing));});
+  enqueue({a:"chk",id:id,s:o.s||"",n:o.n||"",t:o.t||Date.now(),by:S.me||""});}
+function flush(){if(!EP()||flushing)return Promise.resolve();flushing=true;
+  function next(){if(!S.q.length){flushing=false;return refresh();}
+    var op=S.q[0];
+    return post(op).then(function(){S.q.shift();save();return next();}).catch(function(e){flushing=false;lastErr=(e&&e.message==="token")?"รหัสทีมไม่ถูกต้อง":"ออฟไลน์";setSync("err");});}
+  setSync("sync");return next();}
+function merge(j){var pd={},pa={};S.q.forEach(function(op){if(op.a==="del")pd[op.id]=1;if(op.a==="add")pa[op.rec.id]=op.rec;});
+  var seen={},out=[];
+  (j.records||[]).forEach(function(r){if(pd[r.id])return;seen[r.id]=1;out.push(r);});
+  for(var id in pa)if(!seen[id])out.push(pa[id]);
+  out.sort(function(a,b){return (+b.ts)-(+a.ts);});S.rec=out;
+  var sc=j.checks||{};
+  for(var k in sc){var l=S.chk[k],t=+sc[k].t||0;if(!l||(+l.t||0)<=t)S.chk[k]={s:sc[k].s,n:sc[k].n,t:t};}
+  S.q.forEach(function(op){if(op.a==="chk")S.chk[op.id]={s:op.s,n:op.n,t:op.t};});
+  save();}
+function renderAll(){var ae=document.activeElement;
+  if(!(ae&&ae.tagName==="TEXTAREA"&&$("list").contains(ae)))renderCheck();
+  renderRec();if(!$("v-sum").hidden)renderSum();renderExp();}
+function refresh(){if(!EP()){setSync("off");return Promise.resolve();}
+  if(busy)return Promise.resolve();busy=true;setSync("sync");
+  return fetch(EP()+"?token="+encodeURIComponent(TK())+"&t="+Date.now()).then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.ok)throw new Error((j&&j.error)||"bad");
+    merge(j);busy=false;lastErr="";lastSync=nowParts()[1];setSync(S.q.length?"pend":"ok");renderAll();
+  }).catch(function(e){busy=false;lastErr=(e&&e.message==="token")?"รหัสทีมไม่ถูกต้อง":"ออฟไลน์";setSync("err");});}
+function applyHash(){var m=/^#cfg=(.+)$/.exec(location.hash||"");if(!m)return;
+  try{var c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+    if(c&&typeof c.ep==="string"&&(c.ep===""||c.ep.indexOf("https://")===0)){S.ep=c.ep;S.tok=c.tok||"";save();setTimeout(function(){toast("ตั้งค่าชีตกลางให้เครื่องนี้แล้ว");},400);}}catch(e){}
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}}
+function initSettings(){
+  $("s_me").value=S.me||"";$("s_ep").value=S.ep||"";$("s_tok").value=S.tok||"";
+  function rd(){S.me=$("s_me").value.trim();S.ep=$("s_ep").value.trim();S.tok=$("s_tok").value.trim();save();}
+  ["s_me","s_ep","s_tok"].forEach(function(id){$(id).addEventListener("change",rd);});
+  $("s_go").addEventListener("click",function(){rd();if(S.ep&&S.ep.indexOf("https://")!==0){toast("ที่อยู่ต้องขึ้นต้นด้วย https://");return;}
+    flush().then(function(){toast(syncState==="ok"?"เชื่อมต่อสำเร็จ":"เชื่อมต่อไม่สำเร็จ ตรวจที่อยู่และรหัสทีม");});});
+  $("s_link").addEventListener("click",function(){rd();var c=encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ep:S.ep,tok:S.tok})))));
+    copyText(location.origin+location.pathname+"#cfg="+c);});
+  $("sync").addEventListener("click",function(){if(!EP())go("exp");else flush();});}
 /* ---------- boot ---------- */
-buildFilters();renderCheck();fillForm();renderRec();renderPlan();renderExp();
+applyHash();initSettings();buildFilters();renderCheck();fillForm();renderRec();renderPlan();renderExp();setSync();
+if(EP())flush();
+setInterval(function(){if(document.visibilityState==="visible"&&EP()&&!flushing&&!busy)flush();},30000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&EP()&&!flushing)flush();});
 })();
 </script>
 
